@@ -1,0 +1,25 @@
+name: Build dh-p2p EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust (32-bit Windows target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: i686-pc-windows-msvc
+
+      - name: Build EXE
+        run: cargo build --release --target i686-pc-windows-msvc
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: dh-p2p-windows
+          path: target/i686-pc-windows-msvc/release/dh-p2p.exe
